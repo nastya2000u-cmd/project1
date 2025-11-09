@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маршрутное такси - Центр управления</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Страница авторизации -->
+        <div id="login-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <div class="logo-icon">🚐</div>
+                            <h1>Маршрутное такси</h1>
+                        </div>
+                        <p class="auth-subtitle">Войдите в свою учетную запись</p>
+                    </div>
+
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Пароль</label>
+                            <input type="password" id="login-password" name="password" required
+                                placeholder="Введите пароль">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Нет учетной записи? <a href="#" id="show-register">Зарегистрироваться</a></p>
+                        <div class="demo-accounts">
+                            <h4>Тестовые аккаунты:</h4>
+                            <div class="demo-account">
+                                <strong>Пассажир:</strong> passenger@test.ru / 123456
+                            </div>
+                            <div class="demo-account">
+                                <strong>Диспетчер:</strong> dispatcher@test.ru / 123456
+                            </div>
+                            <div class="demo-account">
+                                <strong>Админ:</strong> admin@marshrutka.ru / admin123
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница регистрации -->
+        <div id="register-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <div class="logo-icon">🚐</div>
+                            <h1>Регистрация</h1>
+                        </div>
+                        <p class="auth-subtitle">Создайте учетную запись пассажира</p>
+                    </div>
+
+                    <form id="register-form" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="register-firstName">Имя</label>
+                                <input type="text" id="register-firstName" name="firstName" required placeholder="Иван">
+                            </div>
+                            <div class="form-group">
+                                <label for="register-lastName">Фамилия</label>
+                                <input type="text" id="register-lastName" name="lastName" required placeholder="Петров">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-phone">Телефон</label>
+                            <input type="tel" id="register-phone" name="phone" placeholder="+375 (99) 999-99-99">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">Пароль</label>
+                            <input type="password" id="register-password" name="password" required
+                                placeholder="Не менее 6 символов">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-confirmPassword">Подтвердите пароль</label>
+                            <input type="password" id="register-confirmPassword" name="confirmPassword" required
+                                placeholder="Повторите пароль">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Уже есть учетная запись? <a href="#" id="show-login">Войти</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Главная панель управления -->
+        <div id="dashboard-page" class="page">
+            <header class="header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <div class="logo">
+                            <div class="logo-icon">🚐</div>
+                            <span>Маршрутное такси</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="user-info">
+                            <span id="user-name">Пользователь</span>
+                            <span id="user-role" class="user-role"></span>
+                        </div>
+                        <button id="logout-btn" class="btn btn-outline">Выйти</button>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="sidebar">
+                <div class="nav-section">
+                    <h3>Основное</h3>
+                    <ul class="nav-links">
+                        <li><a href="#" data-page="routes" class="nav-link active">🗺️ Маршруты</a></li>
+                        <li class="passenger-only"><a href="#" data-page="my-bookings" class="nav-link">🎫 Мои
+                                поездки</a></li>
+                        <li class="admin-only"><a href="#" data-page="routes-management" class="nav-link">🗺️ Управление
+                                маршрутами</a></li>
+                        <li class="staff-only"><a href="#" data-page="bookings-management" class="nav-link">📋
+                                Управление заказами</a></li>
+                        <li class="staff-only"><a href="#" data-page="reports" class="nav-link">📊 Отчеты</a></li>
+                        <li class="admin-only"><a href="#" data-page="vehicles" class="nav-link">🚗 Автопарк</a></li>
+                        <li class="admin-only"><a href="#" data-page="users" class="nav-link">👥 Пользователи</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <div id="routes-section" class="content-section active">
+                    <div class="section-header">
+                        <h2>🗺️ Доступные маршруты</h2>
+                        <div class="section-actions">
+                            <input type="text" id="route-search" placeholder="Поиск по маршрутам..."
+                                class="search-input">
+                            <button id="filter-btn" class="btn btn-outline">🔍 Фильтры</button>
+                        </div>
+                    </div>
+                    <div class="routes-grid" id="routes-list">
+                        <!-- Маршруты будут загружены здесь -->
+                    </div>
+                </div>
+
+                <div id="booking-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Бронирование поездки</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="booking-form">
+                                <div id="route-info" class="route-info"></div>
+                                <div class="form-group">
+                                    <label>Дата поездки</label>
+                                    <input type="date" id="booking-date" name="bookingDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Время отправления</label>
+                                    <select id="booking-time" name="departureTime" required>
+                                        <option value="08:00">08:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="18:00">18:00</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Количество мест</label>
+                                    <input type="number" id="booking-seats" name="seats" min="1" max="10" value="1"
+                                        required>
+                                </div>
+                                <div class="booking-summary">
+                                    <div class="price-info">
+                                        <span>Цена за место:</span>
+                                        <span id="price-per-seat">0 ₽</span>
+                                    </div>
+                                    <div class="total-price">
+                                        <strong>Итого:</strong>
+                                        <strong id="total-price">0 ₽</strong>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">Забронировать</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Секция "Мои поездки" для пассажира -->
+                <div id="my-bookings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Мои поездки</h2>
+                    </div>
+
+                    <!-- ОБНОВЛЕННЫЙ БЛОК ФИЛЬТРОВ -->
+                    <div class="bookings-filters">
+                        <div class="filters-header">
+                            <h3 class="filters-title">Фильтры и сортировка</h3>
+                        </div>
+
+                        <div class="bookings-stats">
+                            <div class="stats-count">
+                                Найдено поездок: <strong id="bookings-counter">0</strong>
+                            </div>
+                            <div class="stats-info" id="filter-info">
+                                Все поездки
+                            </div>
+                        </div>
+
+                        <div class="filters-grid">
+                            <div class="filter-item">
+                                <label class="filter-label">Статус поездки</label>
+                                <select id="booking-status-filter" class="filter-select">
+                                    <option value="">Все статусы</option>
+                                    <option value="pending">
+                                        <div class="option-status">
+                                            <div class="status-indicator pending"></div>
+                                            <span class="option-text">Ожидание подтверждения</span>
+                                        </div>
+                                    </option>
+                                    <option value="confirmed">
+                                        <div class="option-status">
+                                            <div class="status-indicator confirmed"></div>
+                                            <span class="option-text">Подтверждено</span>
+                                        </div>
+                                    </option>
+                                    <option value="assigned">
+                                        <div class="option-status">
+                                            <div class="status-indicator assigned"></div>
+                                            <span class="option-text">Назначен водитель</span>
+                                        </div>
+                                    </option>
+                                    <option value="in_progress">
+                                        <div class="option-status">
+                                            <div class="status-indicator in_progress"></div>
+                                            <span class="option-text">В пути</span>
+                                        </div>
+                                    </option>
+                                    <option value="completed">
+                                        <div class="option-status">
+                                            <div class="status-indicator completed"></div>
+                                            <span class="option-text">Завершено</span>
+                                        </div>
+                                    </option>
+                                    <option value="cancelled">
+                                        <div class="option-status">
+                                            <div class="status-indicator cancelled"></div>
+                                            <span class="option-text">Отменено</span>
+                                        </div>
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="filter-item">
+                                <label class="filter-label">Сортировка</label>
+                                <select id="booking-sort-filter" class="filter-select">
+                                    <option value="date_desc">Сначала новые</option>
+                                    <option value="date_asc">Сначала старые</option>
+                                    <option value="price_desc">По убыванию цены</option>
+                                    <option value="price_asc">По возрастанию цены</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="filters-actions">
+                            <button class="btn btn-outline" id="reset-filters-bookings">
+                                Сбросить фильтры
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="my-bookings-list" class="bookings-list">
+                        <!-- Список поездок будет здесь -->
+                    </div>
+                </div>
+
+                <!-- Секция "Управление заказами" для диспетчера -->
+                <div id="bookings-management-section" class="content-section">
+                    <div class="section-header">
+                        <h2>📋 Управление заказами</h2>
+                        <div class="section-actions">
+                            <select id="all-bookings-status-filter" class="filter-select">
+                                <option value="">Все статусы</option>
+                                <option value="pending">Ожидание</option>
+                                <option value="confirmed">Подтверждено</option>
+                                <option value="assigned">Назначено</option>
+                                <option value="in_progress">В пути</option>
+                                <option value="completed">Завершено</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="bookings-list" id="bookings-management-list">
+                        <!-- Список всех заказов будет здесь -->
+                    </div>
+                </div>
+
+                <!-- Секция "Автопарк" для администратора -->
+                <div id="vehicles-section" class="content-section">
+                    <div class="section-header">
+                        <h2>🚗 Управление автопарком</h2>
+                        <button class="btn btn-primary" id="add-vehicle-btn" data-modal="add-vehicle-modal">
+                            + Добавить автомобиль
+                        </button>
+                    </div>
+                    <div class="vehicles-grid" id="vehicles-list">
+                        <!-- Список автомобилей будет здесь -->
+                    </div>
+                </div>
+
+                <!-- Секция "Пользователи" для администратора -->
+                <div id="users-section" class="content-section">
+                    <div class="section-header">
+                        <h2>👥 Управление пользователями</h2>
+                        <button class="btn btn-primary" id="add-user-btn">+ Добавить сотрудника</button>
+                    </div>
+
+                    <!-- ДОБАВЛЯЕМ ФИЛЬТР ПО РОЛЯМ -->
+                    <div class="filters" style="margin-bottom: 24px;">
+                        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                            <div class="form-group" style="margin: 0; min-width: 250px;">
+                                <label for="user-role-filter" style="margin-bottom: 6px; font-size: 0.9rem;">Фильтр по
+                                    роли:</label>
+                                <select id="user-role-filter" class="filter-select">
+                                    <option value="">Все пользователи</option>
+                                    <option value="passenger">Пассажиры</option>
+                                    <option value="driver">Водители</option>
+                                    <option value="dispatcher">Диспетчеры</option>
+                                    <option value="admin">Администраторы</option>
+                                </select>
+                            </div>
+                            <div style="margin-top: 24px;">
+                                <button class="btn btn-outline" id="reset-user-filter">Сбросить фильтр</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="users-list" id="users-list">
+                        <!-- Список пользователей будет здесь -->
+                    </div>
+                </div>
+
+                <!-- Секция "Отчеты" для диспетчера и администратора -->
+                <div id="reports-section" class="content-section">
+                    <div class="section-header">
+                        <h2>📊 Отчетность</h2>
+                        <div class="section-actions">
+                            <input type="date" id="report-start-date" class="filter-select">
+                            <input type="date" id="report-end-date" class="filter-select">
+                            <button class="btn btn-primary" id="generate-report-btn">Сформировать отчет</button>
+                        </div>
+                    </div>
+                    <div class="reports-content" id="reports-content">
+                        <!-- Отчеты будут здесь -->
+                    </div>
+                </div>
+                <!-- Секция "Управление маршрутами" для администратора -->
+                <div id="routes-management-section" class="content-section">
+                    <div class="section-header">
+                        <h2>🗺️ Управление маршрутами</h2>
+                        <button class="btn btn-primary" id="add-route-btn">+ Добавить маршрут</button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="routes-management-search" placeholder="🔍 Поиск по маршрутам..."
+                            class="search-input">
+                    </div>
+
+                    <div id="routes-management-list" class="routes-grid">
+                        <!-- Маршруты для управления будут здесь -->
+                    </div>
+                </div>
+            </main>
+            <!-- Модальное окно добавления автомобиля -->
+            <div id="add-vehicle-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Добавить автомобиль</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="vehicle-form">
+                            <div class="form-group">
+                                <label for="vehicle-license">Гос. номер</label>
+                                <input type="text" id="vehicle-license" name="license_plate" required
+                                    placeholder="Например: 1234 AB-7">
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-model">Модель</label>
+                                <input type="text" id="vehicle-model" name="model" required
+                                    placeholder="Например: Mercedes Sprinter">
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-capacity">Вместимость (мест)</label>
+                                <input type="number" id="vehicle-capacity" name="capacity" required min="1" max="50"
+                                    placeholder="Например: 16">
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-color">Цвет</label>
+                                <input type="text" id="vehicle-color" name="color" placeholder="Например: Белый">
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-year">Год выпуска</label>
+                                <input type="number" id="vehicle-year" name="year" min="2000" max="2024"
+                                    placeholder="Например: 2022">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline close-modal">Отмена</button>
+                                <button type="submit" class="btn btn-primary">Добавить автомобиль</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Модальное окно добавления/редактирования маршрута -->
+            <!-- Модальное окно добавления/редактирования маршрута -->
+            <div id="route-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="route-modal-title">Добавить маршрут</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="route-form">
+                            <input type="hidden" id="route-id" name="id">
+
+                            <div class="form-group">
+                                <label for="route-name">Название маршрута</label>
+                                <input type="text" id="route-name" name="name" required
+                                    placeholder="Например: Минск-Брест">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="route-start-point">Пункт отправления</label>
+                                    <input type="text" id="route-start-point" name="start_point" required
+                                        placeholder="Например: Минск">
+                                </div>
+                                <div class="form-group">
+                                    <label for="route-end-point">Пункт назначения</label>
+                                    <input type="text" id="route-end-point" name="end_point" required
+                                        placeholder="Например: Брест">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="route-distance">Расстояние (км)</label>
+                                    <input type="number" id="route-distance" name="distance" required min="1" step="0.1"
+                                        placeholder="Например: 350">
+                                </div>
+                                <div class="form-group">
+                                    <label for="route-duration">Время в пути (минуты)</label>
+                                    <input type="number" id="route-duration" name="duration" required min="1"
+                                        placeholder="Например: 240">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="route-base-price">Базовая цена (руб)</label>
+                                <input type="number" id="route-base-price" name="base_price" required min="0"
+                                    step="0.01" placeholder="Например: 25.50">
+                            </div>
+
+                            <div class="modal-actions">
+                                <button type="button" class="btn btn-outline close-modal">Отмена</button>
+                                <button type="submit" class="btn btn-primary" id="route-submit-btn">Добавить
+                                    маршрут</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
